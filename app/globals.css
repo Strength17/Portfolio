@@ -1,0 +1,108 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   GLOBALS.CSS
+   
+   FONTS — From fontshare.com (as recommended in the design book)
+   Using: Satoshi (clean, modern, high personality — avoids the "everyone 
+   uses Inter" trap mentioned in the typography chapter)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base reset ─────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Design tokens — matches tailwind config */
+  --gold:       #C9A84C;
+  --gold-light: #E8C97A;
+  --ink:        #0A0A0A;
+  --surface:    #111111;
+  --text:       #F5F5F0;
+  --text-muted: #8A8A8A;
+  --border:     rgba(255, 255, 255, 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Prevent horizontal overflow */
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #0A0A0A;
+  color: #F5F5F0;
+  font-family: 'Satoshi', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Custom scrollbar ───────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 4px; }
+::-webkit-scrollbar-track  { background: #0A0A0A; }
+::-webkit-scrollbar-thumb  { background: var(--gold); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-light); }
+
+/* ── Selection color ────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(201, 168, 76, 0.25);
+  color: #F5F5F0;
+}
+
+/* ── Utility: fade-up animation for opacity 0 initial state ─────────────── */
+.opacity-0 { opacity: 0; }
+
+/* ── Grid overlay (subtle background texture — premium feel) ────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ── Grain overlay for premium texture ─────────────────────────────────── */
+/* 
+  OPTIONAL: Add a ::before pseudo-element on sections for grain texture.
+  This is the "noise texture" premium brands use (Stripe, Linear, etc.)
+  Uncomment if you want it:
+
+  .grain::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+*/
+
+/* ── Hover reveal link ──────────────────────────────────────────────────── */
+.link-reveal {
+  position: relative;
+  text-decoration: none;
+}
+.link-reveal::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-reveal:hover::after { width: 100%; }
+
+/* ── Performance: GPU-accelerate animated elements ──────────────────────── */
+.will-animate {
+  will-change: transform, opacity;
+}
